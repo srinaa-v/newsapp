@@ -1,0 +1,19 @@
+import React from 'react'
+import Button from 'react-bootstrap/Button';
+import Card from 'react-bootstrap/Card';
+import myImage from '../images/newss.jpg';
+
+const NewsList = ({title, description, src,url}) => {
+  return (
+    <Card className=' mb-3 d-inline-block mx-3 my-3 px-3 py-3' style={{maxWidth:'345px'}}>
+      <Card.Img style={{height:'200px', width:'300px'}} variant="top" src={src? src:myImage} />
+      <Card.Body>
+        <Card.Title>{title.slice(0,50)}</Card.Title>
+        <Card.Text>{description? description.slice(0,100):"Chinese authorities have detained senior diplomat Liu Jianchao for a probe, the Wall Street Journal"} </Card.Text>
+        <Button variant="primary" href={url}>Go somewhere</Button>
+      </Card.Body>
+    </Card>
+  )
+}
+
+export default NewsList
